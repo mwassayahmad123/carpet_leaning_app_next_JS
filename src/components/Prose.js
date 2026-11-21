@@ -1,3 +1,5 @@
+import Image from 'next/image';
+
 // Typography for long-form article content (headings, paragraphs, lists, tables).
 const proseClass = [
   'text-lg text-gray-700 leading-relaxed',
@@ -15,6 +17,18 @@ export const ProseTable = ({ children }) => (
   <div className="mb-6 overflow-x-auto rounded-xl border border-gray-200">
     <table>{children}</table>
   </div>
+);
+
+// In-article image (statically imported src, so width/height come from the file).
+export const ProseImage = ({ src, alt }) => (
+  <figure className="my-8">
+    <Image
+      src={src}
+      alt={alt}
+      sizes="(min-width: 768px) 720px, 100vw"
+      className="w-full h-auto rounded-xl shadow-md ring-1 ring-gray-200"
+    />
+  </figure>
 );
 
 const Prose = ({ children }) => <div className={proseClass}>{children}</div>;
