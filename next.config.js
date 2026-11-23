@@ -17,6 +17,12 @@ const nextConfig = {
     return [
       // No standalone services index yet — send visitors to the homepage services overview.
       { source: '/services/', destination: '/#services', permanent: false },
+      // Blog post moved to the slug in the reoptimised article (Nov 2026).
+      {
+        source: '/blog/how-often-should-carpets-be-professionally-cleaned/',
+        destination: '/blog/how-often-should-you-get-carpets-professionally-cleaned/',
+        permanent: true,
+      },
     ];
   },
   async rewrites() {

@@ -482,7 +482,7 @@ export const SERVICES = [
         question: 'Are there stains that cannot be removed?',
         answer:
           "Yes. Some stains may permanently change the carpet's colour or damage its fibres. Certain dyes, old stains, and marks treated with unsuitable household products can be especially difficult to remove. Professional treatment may improve their appearance, but complete removal cannot be guaranteed.",
-        link: { text: 'Professional treatment', href: '/blog/how-often-should-carpets-be-professionally-cleaned/' },
+        link: { text: 'Professional treatment', href: '/blog/how-often-should-you-get-carpets-professionally-cleaned/' },
       },
       {
         question: 'How much does carpet stain removal cost in London?',

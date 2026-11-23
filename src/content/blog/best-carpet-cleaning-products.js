@@ -172,7 +172,7 @@ export const Body = () => (
     <p>
       Read the instructions carefully, especially if the product needs to be diluted. Using too much detergent can leave
       residue that attracts more dirt. For carpets that need a more thorough clean,{' '}
-      <A href="/blog/how-often-should-carpets-be-professionally-cleaned/">professional cleaning may be a better option</A>.
+      <A href="/blog/how-often-should-you-get-carpets-professionally-cleaned/">professional cleaning may be a better option</A>.
     </p>
 
     <h3>Best Products for Removing Carpet Odours</h3>

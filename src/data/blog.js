@@ -10,7 +10,7 @@ import * as inkStains from '../content/blog/how-to-remove-ink-from-carpet';
 import * as oldStains from '../content/blog/how-to-remove-old-stains-from-carpet';
 import * as carpetCare from '../content/blog/carpet-care-guide';
 import * as vacuumGuide from '../content/blog/how-often-should-you-vacuum-carpet';
-import * as professionalCleaning from '../content/blog/how-often-should-carpets-be-professionally-cleaned';
+import * as professionalCleaning from '../content/blog/how-often-should-you-get-carpets-professionally-cleaned';
 import * as careForCarpet from '../content/blog/how-to-care-for-carpet';
 import * as protectCarpet from '../content/blog/how-to-protect-carpet';
 import * as bestProducts from '../content/blog/best-carpet-cleaning-products';

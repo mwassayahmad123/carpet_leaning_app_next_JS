@@ -213,7 +213,7 @@ export const Body = () => (
     <h3>Can You Walk on Carpet After Cleaning?</h3>
     <p>
       Yes, but give it a little time. After a{' '}
-      <A href="/blog/how-often-should-carpets-be-professionally-cleaned/">professional clean</A>, you can usually walk on
+      <A href="/blog/how-often-should-you-get-carpets-professionally-cleaned/">professional clean</A>, you can usually walk on
       it in clean socks after a few hours. Save outdoor shoes until it&apos;s fully dry.
     </p>
 
