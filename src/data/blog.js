@@ -17,9 +17,11 @@ import * as bestProducts from '../content/blog/best-carpet-cleaning-products';
 import * as dryCarpet from '../content/blog/how-to-dry-carpet-after-cleaning';
 import * as cleaningMethods from '../content/blog/carpet-cleaning-methods';
 import * as sofaCleaning from '../content/blog/professional-sofa-cleaning-london';
+import * as juteRug from '../content/blog/how-to-clean-a-jute-rug';
+import * as petsCarpets from '../content/blog/how-to-keep-carpets-clean-with-pets';
 
 // Add each new article module here (sorted by date below).
-const MODULES = [sofaCleaning, cleaningMethods,dryCarpet,bestProducts,protectCarpet,careForCarpet,professionalCleaning,carpetCare, vacuumGuide, inkStains, oldStains, coffeeStains, bloodStains, oilStains, mudStains, redWine, removePetStains, cleanCarpetAtHome, removeStains];
+const MODULES = [petsCarpets, juteRug, sofaCleaning,cleaningMethods,dryCarpet,bestProducts,protectCarpet,careForCarpet,professionalCleaning,carpetCare, vacuumGuide, inkStains, oldStains, coffeeStains, bloodStains, oilStains, mudStains, redWine, removePetStains, cleanCarpetAtHome, removeStains];
 
 export const POSTS = MODULES.map((m) => ({ ...m.post, Body: m.Body, Conclusion: m.Conclusion })).sort((a, b) =>
   b.datePublished.localeCompare(a.datePublished)
