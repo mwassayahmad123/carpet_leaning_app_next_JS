@@ -23,6 +23,12 @@ const nextConfig = {
         destination: '/blog/how-often-should-you-get-carpets-professionally-cleaned/',
         permanent: true,
       },
+      // Mattress yellowing post removed (Dec 2026) — send visitors to the mattress cleaning service instead.
+      {
+        source: '/blog/why-do-mattresses-turn-yellow/',
+        destination: '/services/mattress-cleaning/',
+        permanent: true,
+      },
     ];
   },
   async rewrites() {
