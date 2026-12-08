@@ -22,8 +22,7 @@ export const post = {
     'Learn how to remove coffee stains from carpet safely, including fresh and old stains, with practical tips to protect carpet fibres.',
   excerpt:
     'How to treat fresh, old and set-in coffee stains on carpets and rugs without damaging the fibres, common mistakes to avoid, and when to call a professional.',
-  datePublished: '2026-10-30',
-  dateModified: '2026-12-02',
+  datePublished: '2026-12-09',
   image: {
     src: image,
     alt: 'How to Remove Coffee Stains from Carpet',
