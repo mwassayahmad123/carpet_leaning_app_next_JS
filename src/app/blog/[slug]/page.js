@@ -58,15 +58,20 @@ const jsonLdFor = (post) => {
         { '@type': 'ListItem', position: 3, name: post.title, item: url },
       ],
     },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: post.faqs.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
-      })),
-    },
+    // Only posts with FAQs get FAQ structured data.
+    ...(post.faqs?.length
+      ? [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: post.faqs.map((faq) => ({
+              '@type': 'Question',
+              name: faq.question,
+              acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+            })),
+          },
+        ]
+      : []),
   ];
 };
 
@@ -119,12 +124,14 @@ export default async function BlogPostPage({ params }) {
             <Body />
           </Prose>
 
-          <section className="mt-12">
-            <h2 className="text-2xl sm:text-3xl font-bold text-navy-900 mb-6 pb-3 border-b border-gold-200">
-              {post.faqsTitle || 'Frequently Asked Questions'}
-            </h2>
-            <FaqAccordion faqs={post.faqs} />
-          </section>
+          {post.faqs?.length > 0 && (
+            <section className="mt-12">
+              <h2 className="text-2xl sm:text-3xl font-bold text-navy-900 mb-6 pb-3 border-b border-gold-200">
+                {post.faqsTitle || 'Frequently Asked Questions'}
+              </h2>
+              <FaqAccordion faqs={post.faqs} />
+            </section>
+          )}
 
           <div className="mt-4">
             <Prose>
