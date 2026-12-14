@@ -20,13 +20,6 @@ export default function ThankYouPage() {
 
       <section className="py-16 bg-white">
         <div className="container mx-auto px-4 max-w-2xl text-center">
-          <p className="text-lg text-gray-700 leading-relaxed mb-4">
-            WhatsApp should have opened with your booking details.{' '}
-            <strong>Please press send there to complete your request.</strong>
-          </p>
-          <p className="text-gray-600 leading-relaxed mb-8">
-            If WhatsApp did not open, use the button below.
-          </p>
           <ThankYouActions />
         </div>
       </section>

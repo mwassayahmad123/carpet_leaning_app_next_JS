@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { SERVICES } from '../data/services';
 import { whatsappLink } from '../data/site';
-import { WHATSAPP_LINK_KEY } from './ThankYouActions';
+import { WHATSAPP_LINK_KEY, WHATSAPP_OPENED_KEY } from './ThankYouActions';
 
 const emptyForm = (service = '') => ({
   name: '',
@@ -19,8 +19,11 @@ const emptyForm = (service = '') => ({
 const inputClass =
   'w-full px-4 py-3 rounded-xl border border-navy-200 bg-white text-navy-950 placeholder:text-gray-400 focus:ring-2 focus:ring-gold-400 focus:border-gold-400 transition-all duration-200 outline-none';
 const labelClass = 'block text-sm font-semibold text-navy-900 mb-2';
+const buttonClass =
+  'w-full px-6 py-4 rounded-full font-semibold text-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-navy-900 focus-visible:ring-offset-2 transition-colors duration-200';
 
-// Booking form — sends the enquiry to the business via WhatsApp.
+// Booking form — sends the enquiry to the business via WhatsApp, either straight away
+// or from the button on the thank-you page.
 const BookingForm = ({ defaultService = '', title = 'Book Your Cleaning' }) => {
   const [formData, setFormData] = useState(emptyForm(defaultService));
 
@@ -48,12 +51,19 @@ const BookingForm = ({ defaultService = '', title = 'Book Your Cleaning' }) => {
       `_Sent from the Five Star Carpet Cleaning website_`;
 
     const link = whatsappLink(whatsappMessage);
+    let openNow = e.nativeEvent.submitter?.value === 'whatsapp';
     try {
       window.sessionStorage.setItem(WHATSAPP_LINK_KEY, link);
     } catch {
-      // Storage unavailable: the thank-you page falls back to the plain WhatsApp link.
+      // Storage unavailable: the thank-you page can't get the details, so open WhatsApp now.
+      openNow = true;
     }
-    window.open(link, '_blank');
+    try {
+      window.sessionStorage.setItem(WHATSAPP_OPENED_KEY, openNow ? 'yes' : 'no');
+    } catch {
+      // Only changes the wording on the thank-you page.
+    }
+    if (openNow) window.open(link, '_blank');
     setFormData(emptyForm(defaultService));
     // A full page load (not a client-side route change) so the Google tags record the visit.
     window.location.assign('/thank-you/');
@@ -62,7 +72,7 @@ const BookingForm = ({ defaultService = '', title = 'Book Your Cleaning' }) => {
   return (
     <div className="bg-white rounded-3xl shadow-xl p-6 sm:p-10 border border-navy-100 border-t-4 border-t-gold-400">
       <h2 className="text-2xl sm:text-3xl font-bold text-navy-900 mb-2">{title}</h2>
-      <p className="text-gray-600 mb-6">Fill in the form and it will open WhatsApp with your details ready to send.</p>
+      <p className="text-gray-600 mb-6">Fill in the form, then send your details to us on WhatsApp.</p>
 
       <form onSubmit={handleSubmit} className="space-y-5" suppressHydrationWarning>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -107,12 +117,14 @@ const BookingForm = ({ defaultService = '', title = 'Book Your Cleaning' }) => {
           <span>I agree to Five Star Carpet Cleaning using these details to contact me about my enquiry. *</span>
         </label>
 
-        <button
-          type="submit"
-          className="w-full px-8 py-4 rounded-full font-semibold text-lg text-navy-950 bg-gold-400 hover:bg-gold-300 shadow-lg shadow-gold-500/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-navy-900 focus-visible:ring-offset-2 transition-colors duration-200"
-        >
-          Send Booking Request via WhatsApp
-        </button>
+        <div className="flex flex-col sm:flex-row gap-3">
+          <button type="submit" value="submit" className={`${buttonClass} text-navy-950 bg-gold-400 hover:bg-gold-300 shadow-lg shadow-gold-500/20`}>
+            Submit
+          </button>
+          <button type="submit" value="whatsapp" className={`${buttonClass} text-white bg-green-700 hover:bg-green-800`}>
+            Send via WhatsApp
+          </button>
+        </div>
       </form>
     </div>
   );
