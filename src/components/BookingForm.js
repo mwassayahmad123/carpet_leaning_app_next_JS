@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { SERVICES } from '../data/services';
 import { whatsappLink } from '../data/site';
+import { WHATSAPP_LINK_KEY } from './ThankYouActions';
 
 const emptyForm = (service = '') => ({
   name: '',
@@ -22,7 +23,6 @@ const labelClass = 'block text-sm font-semibold text-navy-900 mb-2';
 // Booking form — sends the enquiry to the business via WhatsApp.
 const BookingForm = ({ defaultService = '', title = 'Book Your Cleaning' }) => {
   const [formData, setFormData] = useState(emptyForm(defaultService));
-  const [sent, setSent] = useState(false);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -47,9 +47,16 @@ const BookingForm = ({ defaultService = '', title = 'Book Your Cleaning' }) => {
       `*Message:* ${formData.message || 'No message'}\n\n` +
       `_Sent from the Five Star Carpet Cleaning website_`;
 
-    window.open(whatsappLink(whatsappMessage), '_blank');
+    const link = whatsappLink(whatsappMessage);
+    try {
+      window.sessionStorage.setItem(WHATSAPP_LINK_KEY, link);
+    } catch {
+      // Storage unavailable: the thank-you page falls back to the plain WhatsApp link.
+    }
+    window.open(link, '_blank');
     setFormData(emptyForm(defaultService));
-    setSent(true);
+    // A full page load (not a client-side route change) so the Google tags record the visit.
+    window.location.assign('/thank-you/');
   };
 
   return (
@@ -106,12 +113,6 @@ const BookingForm = ({ defaultService = '', title = 'Book Your Cleaning' }) => {
         >
           Send Booking Request via WhatsApp
         </button>
-
-        {sent && (
-          <p role="status" className="text-green-700 bg-green-50 border border-green-200 rounded-xl px-4 py-3 text-sm">
-            WhatsApp has opened with your details — press send there to complete your request.
-          </p>
-        )}
       </form>
     </div>
   );
