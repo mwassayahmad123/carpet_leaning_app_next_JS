@@ -3,6 +3,7 @@ import { Inter, Playfair_Display } from 'next/font/google';
 import Script from 'next/script';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import FloatingContact from '../components/FloatingContact';
 
 // display: 'optional' — a web font is only used if it is ready by first paint (fonts are preloaded),
 // otherwise the size-adjusted fallback stays for that page view. This prevents the font-swap
@@ -144,6 +145,7 @@ window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`,
         <Navbar />
         <main>{children}</main>
         <Footer />
+        <FloatingContact />
         <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="lazyOnload" />
       </body>
     </html>

@@ -56,7 +56,7 @@ const Footer = () => {
   return (
     <footer className="relative bg-navy-950 text-white">
       <div className="h-1 bg-gradient-to-r from-gold-600 via-gold-300 to-gold-600" aria-hidden="true" />
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-36 sm:pb-24 xl:pb-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           {/* Company Info */}
           <div>
