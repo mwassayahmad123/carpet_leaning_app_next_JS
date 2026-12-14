@@ -11,6 +11,7 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'opt
 const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-display', display: 'optional' });
 
 const GA_ID = 'G-Y77RLZ5JB1';
+const GTM_ID = 'GTM-WJRCPGSG';
 
 export const metadata = {
   metadataBase: new URL('https://fivestarcarpetcleaning.co.uk'),
@@ -128,9 +129,12 @@ export default function RootLayout({ children }) {
             __html: `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', '${GA_ID}');`,
+gtag('config', '${GA_ID}');
+window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`,
           }}
         />
+        {/* Google Tag Manager. The gtm.start push above is what fires the container's page view triggers. */}
+        <script async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
