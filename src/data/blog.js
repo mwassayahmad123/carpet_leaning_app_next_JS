@@ -22,6 +22,7 @@ import * as petsCarpets from '../content/blog/how-to-keep-carpets-clean-with-pet
 import * as greaseStains from '../content/blog/how-to-remove-grease-stains-from-carpet';
 import * as christmasStains from '../content/blog/how-to-remove-christmas-stains-from-carpet';
 import * as winterClean from '../content/blog/how-to-keep-carpets-clean-in-winter';
+import * as carpetStairs from '../content/blog/how-to-clean-carpet-stairs';
 import * as newYear from '../content/blog/new-year-deep-clean-checklist';
 import * as winterCare from '../content/blog/winter-christmas-carpet-care-london';
 import * as officeCarpets from '../content/blog/how-to-keep-office-carpets-clean-in-high-traffic-areas';
@@ -29,7 +30,7 @@ import * as xmasOffers from '../content/blog/christmas-carpet-cleaning-offers-lo
 import * as xmasCare from '../content/blog/christmas-carpet-and-rug-care-ideas';
 
 // Add each new article module here (sorted by date below).
-const MODULES = [newYear, winterClean, christmasStains, winterCare, officeCarpets, redWine, xmasOffers, xmasCare, greaseStains, petsCarpets,juteRug, sofaCleaning,cleaningMethods,dryCarpet,bestProducts,protectCarpet,careForCarpet,professionalCleaning,carpetCare, vacuumGuide, inkStains, oldStains, coffeeStains, bloodStains, oilStains, mudStains, removePetStains, cleanCarpetAtHome, removeStains];
+const MODULES = [carpetStairs, newYear, winterClean, christmasStains, winterCare, officeCarpets, redWine, xmasOffers, xmasCare, greaseStains, petsCarpets,juteRug, sofaCleaning,cleaningMethods,dryCarpet,bestProducts,protectCarpet,careForCarpet,professionalCleaning,carpetCare, vacuumGuide, inkStains, oldStains, coffeeStains, bloodStains, oilStains, mudStains, removePetStains, cleanCarpetAtHome, removeStains];
 
 export const POSTS = MODULES.map((m) => ({ ...m.post, Body: m.Body, Conclusion: m.Conclusion })).sort((a, b) =>
   b.datePublished.localeCompare(a.datePublished)
